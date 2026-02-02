@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Chat (Gemini)</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">AI</div>
+          <div class="title">
+            <div class="name">AI Chat</div>
+            <div class="subtitle">Gemini Java SDK • streaming • uploads</div>
+          </div>
+        </div>
+        <div class="status" id="status">Klaar</div>
+      </header>
+
+      <main class="main">
+        <div class="grid">
+          <aside class="sidebar">
+            <div class="card">
+              <div class="cardTitle">Instellingen</div>
+              <label class="field">
+                <span>Model</span>
+                <input id="model" value="gemini-3-flash-preview" spellcheck="false" />
+              </label>
+              <label class="field">
+                <span>Thinking level</span>
+                <select id="thinkingLevel">
+                  <option value="LOW">LOW</option>
+                  <option value="MEDIUM">MEDIUM</option>
+                  <option value="HIGH" selected>HIGH</option>
+                </select>
+              </label>
+              <label class="toggle">
+                <input id="useSearch" type="checkbox" />
+                <span class="toggleText">Google Search tool</span>
+              </label>
+              <div class="hint">
+                Tip: voeg bestanden toe (txt/code/json/csv/md) of een afbeelding (png/jpg/webp). Max 8 files, 2MB per stuk.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="cardTitleRow">
+                <div class="cardTitle">Bestanden</div>
+                <div class="badge" id="fileCount">0</div>
+              </div>
+              <div class="drop" id="drop">
+                <div class="dropTop">
+                  <div class="dropIcon">⇪</div>
+                  <div>
+                    <div class="dropTitle">Sleep bestanden hierheen</div>
+                    <div class="dropSub">of kies bestanden</div>
+                  </div>
+                </div>
+                <div class="dropActions">
+                  <input id="file" type="file" multiple
+                         accept="text/*,application/json,.txt,.md,.markdown,.json,.csv,.tsv,.xml,.yml,.yaml,.java,.js,.ts,.jsx,.tsx,.html,.css,.py,.go,.rs,.c,.cc,.cpp,.h,.hpp,.sql,.toml,.ini,.log,image/*" />
+                  <button class="primary" id="pick" type="button">Bestanden kiezen</button>
+                  <button class="ghost" id="removeAll" type="button">Alles verwijderen</button>
+                </div>
+              </div>
+              <div class="files" id="files"></div>
+              <div class="hint" id="filesHint">Nog geen bestanden toegevoegd.</div>
+            </div>
+          </aside>
+
+          <section class="panel">
+            <div class="chat" id="chat">
+              <div class="bubble system">
+                Zet je API key als environment variable: <code>GEMINI_API_KEY</code>. Upload files links, stuur je vraag hieronder.
+              </div>
+              <div id="messages"></div>
+            </div>
+
+            <form class="composer" id="form">
+              <div class="composerTop">
+                <textarea
+                  id="prompt"
+                  rows="2"
+                  placeholder="Typ je vraag… (Enter = sturen, Shift+Enter = nieuwe regel)"
+                ></textarea>
+                <button id="send" type="submit">Stuur</button>
+              </div>
+              <div class="composerBottom">
+                <div class="chips" id="chips"></div>
+                <button class="ghost" id="clear" type="button">Leeg maken</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+
+
